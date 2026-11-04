@@ -245,6 +245,16 @@ export const courses: Course[] = [
     url: 'https://menraromial.com/container-k8s/',
   },
   {
+    title: 'Introduction to AWS',
+    titleFr: 'Introduction à AWS : de la console à l’application en ligne',
+    role: 'Course designer and lead',
+    period: 'Ongoing',
+    summary:
+      'An introductory course on AWS built around a single goal: by the end, the student’s application runs on the internet and they can explain every piece of it, from the IAM role to the firewall rule.',
+    topics: ['5 modules', 'IAM', 'EC2', 'S3', 'SQS', 'Taught in French'],
+    url: 'https://menraromial.com/aws-course/',
+  },
+  {
     title: 'Databases',
     titleFr: 'Bases de données',
     role: 'Teaching assistant (TD/TP)',
