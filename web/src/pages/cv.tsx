@@ -36,7 +36,7 @@ const experience: Entry[] = [
       'Characterised the interaction between Intel RAPL power limits and Turbo Boost on four Intel Xeon microarchitectures, and derived an analytical model of turbo duration.',
       'Showed that power capping below about 50% of TDP systematically degrades energy efficiency.',
       'Designing Kubernetes components for power-aware operation: node-level capping, automatic power profiling and energy-aware scheduling.',
-      "Large-scale experimentation on Grid'5000; collaboration with Orange Research.",
+      "Large-scale experimentation on SLICES-FR; collaboration with Orange Research.",
     ],
   },
   {
@@ -44,7 +44,7 @@ const experience: Entry[] = [
     title: 'Research Intern',
     where: 'IMT Atlantique, Nantes',
     points: [
-      "Implemented server power limitation with Intel RAPL and evaluated it on Grid'5000.",
+      "Implemented server power limitation with Intel RAPL and evaluated it on SLICES-FR.",
       'Developed an energy-aware Kubernetes scheduler with custom resource constraints; results published at COMPAS 2024.',
     ],
   },
@@ -53,7 +53,7 @@ const experience: Entry[] = [
     title: 'Software Developer and Team Lead',
     where: 'Forall Founders, Cameroon',
     points: [
-      'Led a team of 10 developers building e-learning platforms and school management systems.',
+      'Led a team of 3 developers building e-learning platforms and school management systems.',
       'Project manager of a mobile e-learning application with 15,000+ active users; cut latency from 5 s to 1.2 s.',
       'Built an IoT attendance system (PyQt, Raspberry Pi, Arduino) and CI/CD pipelines.',
     ],
@@ -70,7 +70,7 @@ const projects: Project[] = [
     points: [
       'Personal cloud platform. Control plane and node agent written from scratch: PostgreSQL holds the desired state, idempotent controllers reconcile it, agents execute without deciding.',
       'Virtual machines, managed containers in Firecracker microVMs, and managed Kubernetes clusters through a Cluster API provider with its own cloud-controller-manager and CSI driver.',
-      'CLI and web console over one OpenAPI-described HTTP API; integration tests rebuild the infrastructure on Grid’5000.',
+      'CLI and web console over one OpenAPI-described HTTP API; integration tests rebuild the infrastructure on SLICES-FR.',
     ],
   },
   {
@@ -102,7 +102,7 @@ const projects: Project[] = [
 ];
 
 const skills: [string, string][] = [
-  ['Research & HPC', "Grid'5000, Intel RAPL, powercap, energy profiling, performance benchmarking"],
+  ['Research & HPC', "SLICES-FR, Intel RAPL, powercap, energy profiling, performance benchmarking"],
   ['Systems & Networks', 'Linux, OVN/Open vSwitch, Ceph RBD, Envoy, libvirt/KVM, Firecracker'],
   ['Cloud & DevOps', 'Kubernetes (k8s, k3s, kubeadm, Kubebuilder, scheduler plugins), Docker, Terraform, Ansible, GitHub Actions, GitLab CI, Prometheus, Grafana'],
   ['Languages', 'Go, Python, C, Java, JavaScript/TypeScript, Bash'],

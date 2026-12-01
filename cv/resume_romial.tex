@@ -7,9 +7,11 @@
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage[scaled=0.95]{helvet}
+% Serif headings and sans body, echoing menraromial.com
+\usepackage[default,scale=0.96]{sourcesanspro}
+\usepackage{sourceserifpro}
 \renewcommand{\familydefault}{\sfdefault}
+\newcommand{\display}{\rmfamily}
 \usepackage[a4paper,margin=1.4cm,top=1.2cm,bottom=1.1cm]{geometry}
 \usepackage{xcolor}
 \usepackage{titlesec}
@@ -19,8 +21,15 @@
 \usepackage[hidelinks]{hyperref}
 
 % ---- Colours ---------------------------------------------------------
-\definecolor{accent}{HTML}{C8402A}
-\definecolor{muted}{HTML}{5A5048}
+\definecolor{accent}{HTML}{B23A24}   % brick, as on the website
+\definecolor{ink}{HTML}{1D1916}
+\definecolor{muted}{HTML}{6E645B}
+\definecolor{band}{HTML}{F3ECE2}     % beige
+\definecolor{paper}{HTML}{FBF8F4}    % cream
+\definecolor{rule}{HTML}{D8CFC3}
+\usepackage{pagecolor}
+\pagecolor{paper}
+\color{ink}
 
 \hypersetup{
   pdftitle={CV - Menra Wedwang Romial},
@@ -33,7 +42,7 @@
 \pagestyle{empty}
 \linespread{0.97}\selectfont
 
-\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{\MakeUppercase}[\vspace{-0.4ex}\rule{\linewidth}{0.6pt}]
+\titleformat{\section}{\large\display\bfseries\color{accent}}{}{0pt}{\MakeUppercase}[\vspace{-0.5ex}{\color{rule}\rule{\linewidth}{0.8pt}}]
 \titlespacing*{\section}{0pt}{1.2ex}{0.8ex}
 
 \setlist[itemize]{leftmargin=1.1em, itemsep=0.05ex, topsep=0.2ex, parsep=0pt, label={\color{accent}\small\textbullet}}
@@ -60,8 +69,11 @@
 \begin{document}
 
 % ---- Header ----------------------------------------------------------
+\noindent\colorbox{band}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
+\vspace{0.6ex}
 \begin{center}
-  {\LARGE\bfseries MENRA WEDWANG ROMIAL}\\[0.4ex]
+  {\LARGE\display\bfseries MENRA WEDWANG ROMIAL}\\[0.4ex]
   {\color{muted} Published as \emph{Romial Menra}}\\[0.8ex]
   {\large PhD Candidate in Computer Science \textcolor{muted}{\textbar} Cloud Infrastructure and Energy-Aware Systems}\\[0.3ex]
   {\color{muted} IMT Atlantique, Inria, LS2N (UMR CNRS 6004), Nantes, France}\\[1ex]
@@ -75,6 +87,9 @@
   \faResearchgate\ \link{https://www.researchgate.net/profile/Romial-Menra}{ResearchGate}\quad
   \faLanguage\ French, English
 \end{center}
+\vspace{0.2ex}
+\end{minipage}}
+\vspace{0.8ex}
 
 % ---- Profile ---------------------------------------------------------
 \section{Profile}
@@ -104,19 +119,19 @@ Specialisation in Distributed Systems and Software Engineering.
   \item Showed that power capping below about 50\% of TDP systematically degrades energy efficiency.
   \item Designing Kubernetes components for power-aware operation: node-level capping, automatic
         server power profiling and energy-aware scheduling. Large-scale experimentation on
-        Grid'5000, with Orange Research.
+        SLICES-FR, with Orange Research.
 \end{itemize}
 
 \entry{Research Intern}{Apr.\ 2024 -- Aug.\ 2024}{IMT Atlantique, Nantes, France}
 \begin{itemize}
-  \item Implemented server power limitation with Intel RAPL and evaluated it on Grid'5000.
+  \item Implemented server power limitation with Intel RAPL and evaluated it on SLICES-FR.
   \item Developed an energy-aware Kubernetes scheduler with custom resource constraints.
   \item Results published at COMPAS 2024.
 \end{itemize}
 
 \entry{Software Developer \& Team Lead}{May 2022 -- Mar.\ 2024}{Forall Founders, Cameroon}
 \begin{itemize}
-  \item Led a team of 10 developers on e-learning platforms and school management systems
+  \item Led a team of 3 developers on e-learning platforms and school management systems
         (Django, Node.js, React, Next.js, Vue.js).
   \item Project manager of a mobile e-learning application with 15,000+ active users
         (\link{https://tefaafrik.com}{TEFAA}); cut latency from 5\,s to 1.2\,s.
@@ -134,7 +149,7 @@ Specialisation in Distributed Systems and Software Engineering.
         and managed Kubernetes clusters through a Cluster API provider with its own
         cloud-controller-manager and CSI driver.
   \item CLI (\texttt{mcctl}) and web console over an OpenAPI-described HTTP API; integration tests
-        rebuild the infrastructure on Grid'5000. Documented as a 29-chapter course,
+        rebuild the infrastructure on SLICES-FR. Documented as a 29-chapter course,
         \link{https://menraromial.com/tepscloud/}{menraromial.com/tepscloud}
 \end{itemize}
 
@@ -227,8 +242,7 @@ Jul.\ 2024.
   Backend \& Data      & FastAPI, Express, Django, Spring Boot, PostgreSQL, Redis, Elasticsearch,
                         MinIO/S3, MongoDB, Prometheus, Grafana \\
   Frontend            & React, Next.js, Vue.js \\
-  Research            & Grid'5000, experiment design, measurement campaigns, modelling, \LaTeX \\
-  Certifications      & IBM and EPFL on Coursera (2021--2023): Scrum, data science, SQL, Java \\
+  Research            & SLICES-FR, experiment design, measurement campaigns, modelling, \LaTeX \\
 \end{tabularx}
 
 \vfill
