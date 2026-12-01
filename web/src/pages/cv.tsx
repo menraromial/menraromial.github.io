@@ -60,8 +60,50 @@ const experience: Entry[] = [
   },
 ];
 
+type Project = {when: string; name: string; stack: string; points: string[]};
+
+const projects: Project[] = [
+  {
+    when: '2026 to present',
+    name: 'tepscloud',
+    stack: 'Go, PostgreSQL, OVN, Ceph RBD, libvirt/KVM, Firecracker, Cluster API, Envoy',
+    points: [
+      'Personal cloud platform. Control plane and node agent written from scratch: PostgreSQL holds the desired state, idempotent controllers reconcile it, agents execute without deciding.',
+      'Virtual machines, managed containers in Firecracker microVMs, and managed Kubernetes clusters through a Cluster API provider with its own cloud-controller-manager and CSI driver.',
+      'CLI and web console over one OpenAPI-described HTTP API; integration tests rebuild the infrastructure on Grid’5000.',
+    ],
+  },
+  {
+    when: 'Founder and developer, 2026 to present',
+    name: 'Tupuri',
+    stack: 'FastAPI, Python 3.12, PostgreSQL, Redis, S3-compatible storage, Next.js 16, React 19',
+    points: [
+      'Preserves and publishes Toupouri heritage: community contributions, versioned heritage records, dictionary, places and events.',
+      'REST API, media-processing worker, GitLab CI, and a design record covering architecture, data model, API and security. In production at toupouri.org.',
+    ],
+  },
+  {
+    when: 'Founder and developer, 2025 to present',
+    name: 'DIBAC',
+    stack: 'TypeScript, Node.js, Express, TypeORM, PostgreSQL, Elasticsearch, MinIO/S3, Redis, Bull',
+    points: [
+      'Dépôt Institutionnel et Bibliothèque Académique du Cameroun: centralises, preserves and publishes Cameroonian scholarly output so that it is findable and citable.',
+      'Full-text search, deposit workflow with background jobs, object storage and virus scanning of uploads. In production at dibac.online.',
+    ],
+  },
+  {
+    when: '2024 to present',
+    name: 'Research software',
+    stack: 'Go, Kubernetes, Intel RAPL',
+    points: [
+      'Powercap, node-level power capping as a DaemonSet; Bridle, an operator that profiles server power automatically; Volta, a scheduler plugin treating energy as a first-class constraint.',
+    ],
+  },
+];
+
 const skills: [string, string][] = [
   ['Research & HPC', "Grid'5000, Intel RAPL, powercap, energy profiling, performance benchmarking"],
+  ['Systems & Networks', 'Linux, OVN/Open vSwitch, Ceph RBD, Envoy, libvirt/KVM, Firecracker'],
   ['Cloud & DevOps', 'Kubernetes (k8s, k3s, kubeadm, Kubebuilder, scheduler plugins), Docker, Terraform, Ansible, GitHub Actions, GitLab CI, Prometheus, Grafana'],
   ['Languages', 'Go, Python, C, Java, JavaScript/TypeScript, Bash'],
   ['Web', 'Django, FastAPI, Node.js, React, Next.js, Vue.js, Spring Boot'],
@@ -101,7 +143,8 @@ export default function CV(): ReactNode {
       <PageHeader kicker="Curriculum vitae" title="Menra Wedwang Romial">
         <p>
           PhD candidate working on power management in cloud infrastructures, from hardware power
-          limiting to energy-aware orchestration in Kubernetes. Published as Romial Menra.
+          limiting to energy-aware orchestration in Kubernetes. Alongside the thesis I build and run
+          real systems and write online courses. Published as Romial Menra.
         </p>
         <Link className={styles.button} href="pathname:///pdf/resume_romial.pdf">
           <Icon name="cv" size={18} /> Download the full CV (PDF)
@@ -119,6 +162,25 @@ export default function CV(): ReactNode {
           <p className={styles.kicker}>Experience</p>
           <h2 className={styles.sectionTitle}>Research and professional experience</h2>
           <Rows items={experience} />
+        </section>
+
+        <section className={styles.section}>
+          <p className={styles.kicker}>Projects</p>
+          <h2 className={styles.sectionTitle}>Selected projects and software</h2>
+          {projects.map((p) => (
+            <div key={p.name} className={styles.entry}>
+              <div className={styles.entryWhen}>{p.when}</div>
+              <div>
+                <h3 className={styles.entryTitle}>{p.name}</h3>
+                <p className={styles.entryWhere}>{p.stack}</p>
+                <ul className={styles.list}>
+                  {p.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
         </section>
 
         <section className={styles.section}>
