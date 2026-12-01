@@ -54,7 +54,7 @@ const experience: Entry[] = [
     where: 'Forall Founders, Cameroon',
     points: [
       'Led a team of 3 developers building e-learning platforms and school management systems.',
-      'Project manager of a mobile e-learning application with 15,000+ active users; cut latency from 5 s to 1.2 s.',
+      'Project manager of a mobile e-learning application with 15,000+ active users.',
       'Built an IoT attendance system (PyQt, Raspberry Pi, Arduino) and CI/CD pipelines.',
     ],
   },
@@ -85,10 +85,10 @@ const projects: Project[] = [
   {
     when: 'Founder and developer, 2025 to present',
     name: 'DIBAC',
-    stack: 'TypeScript, Node.js, Express, TypeORM, PostgreSQL, Elasticsearch, MinIO/S3, Redis, Bull',
+    stack: 'Python, FastAPI, SQLAlchemy, PostgreSQL, OpenSearch, S3-compatible storage, Redis, React 19, Vite',
     points: [
-      'Dépôt Institutionnel et Bibliothèque Académique du Cameroun: centralises, preserves and publishes Cameroonian scholarly output so that it is findable and citable.',
-      'Full-text search, deposit workflow with background jobs, object storage and virus scanning of uploads. In production at dibac.online.',
+      'Dépôt Institutionnel et Bibliothèque Académique du Cameroun: theses, dissertations, articles, reports and datasets, so that Cameroonian scholarly output is findable and citable.',
+      'Multi-step validation workflow (supervisor, librarian, administration) with full history, full-text search over OpenSearch, and plagiarism detection by TF-IDF similarity against the published corpus. In production at dibac.online.',
     ],
   },
   {
